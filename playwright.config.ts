@@ -37,7 +37,8 @@ export default defineConfig({
     {
       // Fake Meta Graph API (tests/fakes): the app's REAL Meta driver talks
       // to it, and tests read delivered messages (OTP codes) from its inbox.
-      command: "exec node tests/fakes/meta-graph.mjs > .e2e/fake-meta.log 2>&1",
+      command:
+        "mkdir -p .e2e && exec node tests/fakes/meta-graph.mjs > .e2e/fake-meta.log 2>&1",
       url: "http://127.0.0.1:3199/__health",
       reuseExistingServer: false,
       timeout: 30_000,
