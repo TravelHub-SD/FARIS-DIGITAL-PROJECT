@@ -5,7 +5,7 @@ Start with `CLAUDE.md`, then `docs/spec.md`, `docs/roadmap.md`, `docs/decisions.
 
 ## Requirements
 
-- Node.js ≥ 20.9
+- Node.js 22.x
 - Docker (only for the local Supabase stack)
 
 ## Setup
