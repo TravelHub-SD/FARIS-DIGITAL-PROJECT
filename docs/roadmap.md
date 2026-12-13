@@ -146,3 +146,14 @@ Depends on the client (runbook §0):
 - [x] Bottom navigation marks the current tab after client navigation
 - [x] Custom-amount product type with a currency calculator: built with every open business question as a setting with a safe default (currencies and rates, allowed currencies with min/max, decimals, fee % and fixed; no currency in production until the owner adds one); server-side pricing, snapshot, KYC in USD, invoices (decisions.md 2026-11-21)
 - [x] Slider pause/play button visually hidden until keyboard focus (client request 2026-11-24; WCAG 2.2.2 kept)
+
+## Production release (2026-12-13)
+- [x] Clean release copy (branch `release`, single commit): internal docs removed, comments neutral; `npm run check` pass; Vitest 440/440, pgTAP 268/268, E2E on the production build 92/92
+- [x] Test harness: `.e2e/` created before the fake Meta server logs; log-checking tests read the running server's log (`.e2e/prod.log` with `E2E_SERVER=prod`)
+
+### Known issues (logged 2026-12-13, not fixed)
+Pre-existing and dev-server only: identical on this branch before the release
+work, and all pass on the production build (`E2E_SERVER=prod`, 92/92).
+- [ ] `tests/e2e/bottom-nav.spec.ts` "marks the current tab after every client navigation" fails on `next dev`: the Next.js dev-tools overlay (`nextjs-portal`) intercepts the click on the Account tab at 360 px until the 120 s timeout.
+- [ ] `tests/e2e/csp.spec.ts` "injected inline script is blocked" (5 cases: /ar, /ar/p/pubg-uc, /en/login, /ar/account/orders, /en/admin/orders) fail on `next dev`: the injected script and handler are blocked (2 violations, as expected) but the page does not hydrate afterwards (`hydrated(page)` false).
+- [ ] `tests/e2e/kyc-deletion.spec.ts` failed once on the production build ("File deleted." not shown after Delete file) and passed on the next full run: intermittent, cause not investigated.
