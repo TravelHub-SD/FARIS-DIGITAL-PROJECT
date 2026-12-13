@@ -151,6 +151,12 @@ Depends on the client (runbook §0):
 - [x] Clean release copy (branch `release`, single commit): internal docs removed, comments neutral; `npm run check` pass; Vitest 440/440, pgTAP 268/268, E2E on the production build 92/92
 - [x] Test harness: `.e2e/` created before the fake Meta server logs; log-checking tests read the running server's log (`.e2e/prod.log` with `E2E_SERVER=prod`)
 
+- [x] Supabase `fast-store-prod` (ref `dttecsvvxvbqavzsokab`, eu-central-1, free plan, client's Fast Store org): 31 migrations via the Management API with CLI-identical history; schema fingerprint equal to local (only Supabase's own 7 `storage.buckets` triggers extra); auth as staging (phone on, email off, sign-ups off, password ≥ 10, both hooks, TOTP); 0 users / orders / demo rows
+- [x] Vercel `fast-store` (team fast-store1, fra1, Node 22.x): 8 production env vars (secrets Sensitive, none in Preview); deployed `f8d80a6` with the CLI to https://fast-store-umber.vercel.app; Vercel Authentication off
+- [x] Live checks: storefront 200 ar/en, hydrated, CSP nonce, HSTS, X-Frame-Options DENY; empty catalog; sign-up stops at step 1 with "could not send the WhatsApp message"; Supabase direct sign-up refused (phone, anonymous, email, OTP); `*.vercel.app` is noindex (robots `Disallow: /`, meta noindex) by design until the domain
+- [x] `engines` pinned to Node 22.x (release `f6bf443`, not yet deployed)
+- [ ] Owner account, domain, WhatsApp credentials and Vault secrets, Supabase Pro (backups)
+
 ### Known issues (logged 2026-12-13, not fixed)
 Pre-existing and dev-server only: identical on this branch before the release
 work, and all pass on the production build (`E2E_SERVER=prod`, 92/92).
