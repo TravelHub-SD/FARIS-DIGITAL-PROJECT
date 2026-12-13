@@ -24,6 +24,10 @@ import {
   type TestUser,
 } from "./helpers";
 
+// The running app server's log: next dev, or next start with E2E_SERVER=prod.
+const APP_LOG =
+  process.env.E2E_SERVER === "prod" ? ".e2e/prod.log" : ".e2e/dev.log";
+
 // Phase 7: the app's REAL Meta driver and webhook against the fake Graph API
 // (tests/fakes/meta-graph.mjs). Retries are driven through the real dispatch
 // endpoint (what pg_cron calls every minute), with the clock moved forward in
@@ -837,7 +841,7 @@ test("no message content, OTP code or token in message_logs, events, audit or an
   // Meta's protocol puts the verify token in the handshake URL, and the
   // framework's request log prints URLs. That is the only place it may
   // appear (docs/decisions.md: unset the token after subscribing).
-  const appLog = readFileSync(".e2e/dev.log", "utf8");
+  const appLog = readFileSync(APP_LOG, "utf8");
   const HANDSHAKE_LINE = /^\s*GET \/api\/whatsapp\/webhook\?hub\.[^\n]*$/gm;
   const handshakeLines = appLog.match(HANDSHAKE_LINE) ?? [];
   console.log(
@@ -856,8 +860,10 @@ test("no message content, OTP code or token in message_logs, events, audit or an
     whatsapp_rates: sql(
       `select coalesce(string_agg(row_to_json(r)::text, E'\\n'), '') from whatsapp_rates r`,
     ),
-    "app log (.e2e/dev.log) minus Meta's GET handshake request lines":
-      appLog.replace(HANDSHAKE_LINE, ""),
+    "app log minus Meta's GET handshake request lines": appLog.replace(
+      HANDSHAKE_LINE,
+      "",
+    ),
   };
   const found: string[] = [];
   for (const [store, text] of Object.entries(stores)) {

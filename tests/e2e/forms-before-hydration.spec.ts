@@ -4,6 +4,10 @@ import { expect, test } from "@playwright/test";
 
 import { createUser, ownerUser, signInCookies } from "./helpers";
 
+// The running app server's log: next dev, or next start with E2E_SERVER=prod.
+const APP_LOG =
+  process.env.E2E_SERVER === "prod" ? ".e2e/prod.log" : ".e2e/dev.log";
+
 // Regression (found in Phase 6): forms that submit through JavaScript used to
 // submit natively as GET when clicked before hydration (slow connection, JS
 // still loading), putting the phone number and PASSWORD in the URL, the
@@ -76,7 +80,7 @@ test("without JavaScript: no form can submit values in a URL", async ({
   expect(total).toBeGreaterThan(10);
 
   // And the concrete case: typing a password and pressing Enter does nothing.
-  const before = readFileSync(".e2e/dev.log", "utf8").split(
+  const before = readFileSync(APP_LOG, "utf8").split(
     "Hydration-Secret-9",
   ).length;
   await page.goto("/ar/login");
@@ -85,7 +89,7 @@ test("without JavaScript: no form can submit values in a URL", async ({
   await page.press("input[name=password]", "Enter");
   await page.waitForTimeout(500);
   expect(page.url()).not.toContain("password");
-  expect(
-    readFileSync(".e2e/dev.log", "utf8").split("Hydration-Secret-9").length,
-  ).toBe(before);
+  expect(readFileSync(APP_LOG, "utf8").split("Hydration-Secret-9").length).toBe(
+    before,
+  );
 });
