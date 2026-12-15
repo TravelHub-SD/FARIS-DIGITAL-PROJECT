@@ -1092,3 +1092,40 @@ the slider; Tab from the last slide reaches it, shown 36 × 36 over the slider
 and tappable; Enter pauses; Tab away hides it again. Planted (the hiding class
 removed) the test fails. The existing autoplay tests press it with the
 keyboard instead of a mouse click.
+
+## 2026-12-15 — Client's helmet logo: vector rebuild, header mark, icons (client request)
+
+**What.** The client's own logo (a helmet, supplied as a 640 × 640 JPEG on
+white) is rebuilt as one SVG path (`src/lib/logo.json`, transparent, 149.6 ×
+202.75). It sits before "Fast Store" in the header (`LogoMark`, inline start:
+right in Arabic, left in English, never mirrored) and drives the favicon
+(`favicon.ico` 16/32/48 + `icon.svg`), `apple-icon.png` (180) and
+`public/og.png`, all generated from the same JSON by `scripts/make-icons.mjs`
+and `scripts/make-og-image.mjs`. A logo uploaded in Settings still replaces
+the built-in mark and name.
+
+**How the shape was matched.** Traced at 8× supersampling, then rebuilt
+geometrically: each straight edge a least-squares line (0.1–0.25 px RMS), each
+curve a fitted circle (0.2–0.7 px), corners at the intersections, tips
+measured from the image, each arc easing into its tip over 30 px. Blurred to
+the original's softness, it differs from the JPEG by 0.036 mean absolute
+(0.035 for the raw trace) without the trace's wobble and rounded corners.
+
+**Colour.** The logo's own blue `#025AAC` (6.7:1 on the light background).
+On dark it is 2.8:1, under the 3:1 needed for a graphic, so dark mode uses a
+lighter tint of the same hue, `#6AA8F2` (7.9:1). The brand blue `#005CFF`
+(dark `#6FA2FF`) was the alternative shown to the client; switching is the
+`color`/`colorDark` pair in `logo.json` and `--logo` in `globals.css`.
+
+**Icons on a white tile.** Browser tab bars are light or dark; the helmet's
+blue alone disappears on dark ones. The tile keeps it legible on both.
+
+**Rejected.** Embedding the JPEG (blurry at every size, white box in dark
+mode); the raw trace (wobbly edges, rounded corners); a new dependency for ICO
+or PNG output (Chromium from the existing Playwright dev dependency renders
+the PNGs; the ICO header is 22 lines of Node).
+
+**Proof.** `tests/e2e/brand.spec.ts` "helmet mark beside the name": ar and
+en, the mark is visible, on the start side of the name, with no transform or
+scale; the three icon links are in the page and served with the right types.
+Planted (`rtl:-scale-x-100` on the mark) it fails with `scale: -1 1`.
