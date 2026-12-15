@@ -156,7 +156,7 @@ Depends on the client (runbook §0):
 - [x] Live checks: storefront 200 ar/en, hydrated, CSP nonce, HSTS, X-Frame-Options DENY; empty catalog; sign-up stops at step 1 with "could not send the WhatsApp message"; Supabase direct sign-up refused (phone, anonymous, email, OTP); `*.vercel.app` is noindex (robots `Disallow: /`, meta noindex) by design until the domain
 - [x] `engines` pinned to Node 22.x (release `f6bf443`, not yet deployed)
 - [ ] Owner account, domain, WhatsApp credentials and Vault secrets, Supabase Pro (backups)
-- [x] Client's helmet logo (2026-12-15): vector rebuild, header mark (ar/en, light/dark), favicon, apple-touch icon, Open Graph image
+- [x] Client's helmet logo (2026-12-15): vector rebuild, header mark (ar/en, light/dark), favicon, apple-touch icon, Open Graph image; release `aae3192` deployed to https://fast-sd.com and verified live (icons byte-identical to the release, header mark in ar/en, light/dark)
 
 ### Known issues (logged 2026-12-13, not fixed)
 Pre-existing and dev-server only: identical on this branch before the release
