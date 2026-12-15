@@ -17,6 +17,10 @@
   --radius: 0.75rem;
   --brand-blue: #005cff;
   --brand-orange: #ff7a00;
+  /* The helmet mark (src/lib/logo.json): the logo's own blue; in dark mode a
+     lighter tint of the same hue, since #025aac on the dark background is
+     only ≈ 2.8:1 (graphics need 3:1). */
+  --logo: #025aac;
 
   --background: oklch(0.99 0.002 260);
   --foreground: oklch(0.18 0.02 260);
@@ -69,6 +73,7 @@
   --highlight: var(--brand-orange);
   --highlight-foreground: oklch(0.18 0.02 60);
   --highlight-text: var(--brand-orange);
+  --logo: #6aa8f2;
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
@@ -92,6 +97,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-logo: var(--logo);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
